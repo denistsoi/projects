@@ -1,7 +1,4 @@
-import 'react-notion-x/src/styles.css'
 import React from 'react'
-import { NotionAPI } from 'notion-client'
-import { NotionRenderer } from 'react-notion-x'
 
 import { Layout } from "@components/Layout"
 import { MetaHead } from "@components/MetaHead"
@@ -13,12 +10,11 @@ import { LogoRenderer } from '@components/LogoRenderer'
 import { fetchMediaEntries, MediaEntry } from '../utils/fetchNotionDatabase'
 
 interface MediaProps {
-  recordMap: any;
   logos: any;
   mediaEntries: MediaEntry[];
 }
 
-export default function Media({ recordMap, logos, mediaEntries }: MediaProps) {
+export default function Media({ logos, mediaEntries }: MediaProps) {
   return (
     <>
       <MetaHead />
@@ -42,14 +38,11 @@ export default function Media({ recordMap, logos, mediaEntries }: MediaProps) {
 }
 
 export async function getStaticProps () {
-  const notion = new NotionAPI()
-  const recordMap = await notion.getPage('155de4bad6914e01b8ce65e8801c9415')
   const logos = Config.media.logos
   const mediaEntries = await fetchMediaEntries()
 
   return {
     props: {
-      recordMap,
       logos,
       mediaEntries
     }
