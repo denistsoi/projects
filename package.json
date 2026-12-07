@@ -18,7 +18,7 @@
     "@heroicons/react": "^1.0.1",
     "clsx": "^2.1.1",
     "contentful": "^8.1.7",
-    "next": "^15.2.3",
+    "next": "^15.2.9",
     "notion-client": "^4.14.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
